@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCAPINOWW — Art Archive</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --forest: #586B47;
+  --olive: #89966C;
+  --yellow: #E7CB76;
+  --cream: #F3EBD7;
+  --brown: #A77D59;
+  --ink: #343A2D;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+  background-image: radial-gradient(#a99d7b33 .7px, transparent .7px);
+  background-size: 6px 6px;
+}
+
+a { color: inherit; }
+
+header {
+  padding: 22px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #b6ae94;
+}
+
+.logo {
+  font-weight: 800;
+  font-size: 25px;
+  letter-spacing: -1.5px;
+  color: var(--forest);
+}
+
+.logo span { color: #bc9650; }
+
+.header-right {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--brown);
+}
+
+.hero {
+  padding: 75px 8% 65px;
+  position: relative;
+}
+
+.hero-label {
+  font-family: 'Special Elite', cursive;
+  color: var(--brown);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: clamp(53px, 12vw, 105px);
+  line-height: .98;
+  letter-spacing: -3px;
+  margin: 22px 0;
+  color: var(--forest);
+}
+
+.hero h1 span {
+  color: #b18a3d;
+  font-style: italic;
+}
+
+.hero-description {
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 360px;
+  color: #686651;
+}
+
+.hero-stamp {
+  position: absolute;
+  right: 10%;
+  bottom: 50px;
+  width: 85px;
+  height: 85px;
+  border: 1px dashed var(--brown);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  color: var(--brown);
+  transform: rotate(12deg);
+}
+
+.section-heading {
+  margin: 10px 7% 25px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #b6ae94;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-heading h2 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 25px;
+  margin: 0;
+  color: var(--forest);
+}
+
+.section-heading span {
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  color: var(--brown);
+}
+
+.gallery {
+  padding: 0 7% 75px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 28px 17px;
+}
+
+.art { cursor: pointer; }
+
+.art:nth-child(even) { margin-top: 45px; }
+
+.art-image {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: 1px solid #bdb69d;
+  background: #dfe4cf;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform .25s;
+}
+
+.art:nth-child(2n) .art-image { background: #eadba9; }
+.art:nth-child(3n) .art-image { background: #e8dfc9; }
+
+.art:hover .art-image {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+.art-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.placeholder {
+  text-align: center;
+  font-family: 'Special Elite', cursive;
+  color: var(--forest);
+  font-size: 13px;
+  line-height: 2;
+  padding: 12px;
+}
+
+.art-name {
+  margin-top: 11px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--forest);
+}
+
+.art-date {
+  margin-top: 4px;
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  color: #9b815d;
+}
+
+.about {
+  margin: 0 7% 70px;
+  padding: 28px;
+  background: #e5e8d7;
+  border: 1px dashed #9ca17e;
+  text-align: center;
+}
+
+.about h2 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 27px;
+  color: var(--forest);
+}
+
+.about p {
+  max-width: 450px;
+  margin: auto;
+  font-size: 14px;
+  line-height: 1.9;
+  color: #686651;
+}
+
+footer {
+  padding: 45px 7%;
+  background: var(--forest);
+  color: var(--cream);
+  text-align: center;
+}
+
+footer h2 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  font-size: 36px;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 25px 0;
+}
+
+.links a {
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.links a:hover { color: var(--yellow); }
+
+.footer-note {
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  color: #e3d4a5;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: rgba(31,39,29,.95);
+  padding: 20px;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+  color: var(--cream);
+}
+
+.modal-content img {
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border: 1px solid #b6ae94;
+}
+
+.modal-content h2 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+}
+
+.modal-content p {
+  font-family: 'Special Elite', cursive;
+  font-size: 12px;
+  color: var(--yellow);
+}
+
+.close {
+  position: absolute;
+  top: 15px;
+  right: 24px;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+@media(max-width: 400px) {
+  .hero-stamp { width: 65px; height: 65px; font-size: 9px; }
+  .hero h1 { letter-spacing: -2px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">SCAPINOWW<span>✳</span></div>
+  <div class="header-right">personal art archive / 2026</div>
+</header>
+
+<section class="hero">
+  <div class="hero-label">✳ ILLUSTRATION & VISUAL ART</div>
+  <h1>Scapinoww's<br><span>gallery.</span></h1>
+  <p class="hero-description">
+    A collection of my illustrations, character designs,
+    sketches and other things I've made along the way.
+  </p>
+  <div class="hero-stamp">
+    EST.<br>2024<br>✳
+  </div>
+</section>
+
+<div class="section-heading">
+  <h2>Selected works</h2>
+  <span>01 — GALLERY</span>
+</div>
+
+<section class="gallery">
+
+  <div class="art" onclick="openArt('Untitled #01','Digital illustration / 2026',this)">
+    <div class="art-image">
+      <div class="placeholder">✳<br>ARTWORK 01<br>IMAGE PLACEHOLDER</div>
+    </div>
+    <div class="art-name">Untitled #01</div>
+    <div class="art-date">DIGITAL ILLUSTRATION · 2026</div>
+  </div>
+
+  <div class="art" onclick="openArt('Untitled #02','Character study / 2026',this)">
+    <div class="art-image">
+      <div class="placeholder">✳<br>ARTWORK 02<br>IMAGE PLACEHOLDER</div>
+    </div>
+    <div class="art-name">Untitled #02</div>
+    <div class="art-date">CHARACTER STUDY · 2026</div>
+  </div>
+
+  <div class="art" onclick="openArt('Untitled #03','Digital illustration / 2025',this)">
+    <div class="art-image">
+      <div class="placeholder">✳<br>ARTWORK 03<br>IMAGE PLACEHOLDER</div>
+    </div>
+    <div class="art-name">Untitled #03</div>
+    <div class="art-date">DIGITAL ILLUSTRATION · 2025</div>
+  </div>
+
+  <div class="art" onclick="openArt('Untitled #04','Sketch / 2025',this)">
+    <div class="art-image">
+      <div class="placeholder">✳<br>ARTWORK 04<br>IMAGE PLACEHOLDER</div>
+    </div>
+    <div class="art-name">Untitled #04</div>
+    <div class="art-date">SKETCH · 2025</div>
+  </div>
+
+  <div class="art" onclick="openArt('Untitled #05','Digital illustration / 2025',this)">
+    <div class="art-image">
+      <div class="placeholder">✳<br>ARTWORK 05<br>IMAGE PLACEHOLDER</div>
+    </div>
+    <div class="art-name">Untitled #05</div>
+    <div class="art-date">DIGITAL ILLUSTRATION · 2025</div>
+  </div>
+
+  <div class="art" onclick="openArt('Untitled #06','Character design / 2025',this)">
+    <div class="art-image">
+      <div class="placeholder">✳<br>ARTWORK 06<br>IMAGE PLACEHOLDER</div>
+    </div>
+    <div class="art-name">Untitled #06</div>
+    <div class="art-date">CHARACTER DESIGN · 2025</div>
+  </div>
+
+</section>
+
+<section class="about">
+  <h2>About</h2>
+  <p>
+    I'm Scapinoww, an illustrator who enjoys drawing
+    characters and exploring different visual styles.
+    This is where I keep my personal art collection.
+  </p>
+</section>
+
+<footer>
+  <div class="footer-note">FIND ME ELSEWHERE</div>
+  <h2>Let's connect.</h2>
+
+  <div class="links">
+    <a href="https://instagram.com/scapinoww" target="_blank">Instagram ↗️</a>
+    <a href="https://tiktok.com/@scapinoww" target="_blank">TikTok ↗️</a>
+    <a href="https://x.com/scapinoww" target="_blank">X / Twitter ↗️</a>
+  </div>
+
+  <div class="footer-note">©️ SCAPINOWW · ALL ARTWORKS ARE MINE</div>
+</footer>
+
+<div class="modal" id="modal" onclick="closeArt()">
+  <span class="close">×</span>
+  <div class="modal-content" onclick="event.stopPropagation()">
+    <img id="modalImage" alt="">
+    <h2 id="modalTitle"></h2>
+    <p id="modalDate"></p>
+  </div>
+</div>
+
+<script>
+function openArt(name, date, element) {
+  const img = element.querySelector('img');
+  const modal = document.getElementById('modal');
+  const modalImage = document.getElementById('modalImage');
+
+  document.getElementById('modalTitle').textContent = name;
+  document.getElementById('modalDate').textContent = date;
+
+  if (img) {
+    modalImage.src = img.src;
+    modalImage.style.display = 'block';
+  } else {
+    modalImage.style.display = 'none';
+  }
+
+  modal.style.display = 'flex';
+}
+
+function closeArt() {
+  document.getElementById('modal').style.display = 'none';
+}
+</script>
+
+</body>
+</html>
